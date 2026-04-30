@@ -3,215 +3,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Premium | Designer & Developer</title>
+    <title>Portfolio Profissional | Creative Dev</title>
+    
+    <!-- Fontes e Ícones -->
     <link rel="stylesheet" href="https://cloudflare.com">
     <link href="https://googleapis.com" rel="stylesheet">
     
     <style>
         :root {
-            --primary: #00f2fe;
-            --secondary: #4facfe;
-            --bg: #050505;
-            --glass: rgba(255, 255, 255, 0.03);
-            --border: rgba(255, 255, 255, 0.1);
+            --primary: #7000ff;
+            --accent: #00f2fe;
+            --bg: #030008;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
             background-color: var(--bg);
-            color: white;
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
             overflow-x: hidden;
-            line-height: 1.6;
         }
 
-        /* Fundo Animado */
-        .bg-animate {
+        /* Fundo com Partículas */
+        #canvas-bg {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050505 100%);
-            transition: filter 5s ease;
+            top: 0; left: 0; z-index: -1;
+            filter: blur(2px);
         }
 
-        .blob {
-            position: absolute;
-            width: 500px; height: 500px;
-            background: var(--secondary);
-            filter: blur(150px);
-            border-radius: 50%;
-            opacity: 0.15;
-            animation: move 20s infinite alternate;
-        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
 
-        @keyframes move {
-            from { transform: translate(-10%, -10%); }
-            to { transform: translate(100%, 50%); }
-        }
-
-        /* Layout */
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-
+        /* Navigation */
         nav {
-            padding: 30px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 25px 0;
+            z-index: 1000;
+            background: rgba(3, 0, 8, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
-        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: -1px; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; margin-left: 30px; transition: 0.3s; font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--accent); }
 
         /* Hero Section */
         .hero {
-            padding: 100px 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
+            padding-top: 80px;
         }
 
-        .profile-wrapper {
-            position: relative;
-            width: 180px; height: 180px;
-            margin: 0 auto 30px;
+        .badge {
+            background: rgba(112, 0, 255, 0.15);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
         }
 
-        .profile-img {
-            width: 100%; height: 100%;
-            border-radius: 40px;
-            object-fit: cover;
-            border: 1px solid var(--border);
-            transform: rotate(-5deg);
-            transition: 0.5s;
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 242, 254, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
         }
 
-        .profile-wrapper:hover .profile-img { transform: rotate(0deg) scale(1.05); }
-
-        h1 { font-size: 4rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -2px; }
-        .gradient-text {
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 0.9;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff 20%, var(--accent) 80%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .hero p { font-size: 1.2rem; color: #888; max-width: 600px; margin: 0 auto 40px; }
+        .hero p { color: var(--text-dim); font-size: 1.2rem; max-width: 600px; margin-bottom: 40px; }
 
-        /* Grid de Projetos */
-        .section-title { font-size: 2rem; margin-bottom: 40px; text-align: center; }
-        
-        .projects-grid {
+        /* Cards de Projetos */
+        .section-title { padding: 100px 0 50px; text-align: left; }
+        .section-title h2 { font-size: 2.5rem; font-family: 'Space Grotesk'; }
+
+        .project-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 100px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding-bottom: 100px;
         }
 
-        .project-card {
-            background: var(--glass);
-            border: 1px solid var(--border);
-            padding: 30px;
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.08);
             border-radius: 24px;
-            transition: 0.3s;
-            cursor: pointer;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
         }
 
-        .project-card:hover {
-            background: rgba(255, 255, 255, 0.07);
-            transform: translateY(-10px);
-            border-color: var(--primary);
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255,255,255,0.08);
+            border-color: var(--accent);
         }
 
-        .project-card i { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
-        .project-card h3 { margin-bottom: 10px; }
-        .project-card p { color: #888; font-size: 0.9rem; }
+        .card i { font-size: 2.5rem; margin-bottom: 25px; background: linear-gradient(45deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .card p { color: var(--text-dim); line-height: 1.6; }
 
-        /* Rodapé / Contato */
-        footer {
-            padding: 60px 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .social-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 25px;
-            background: white;
-            color: black;
-            border-radius: 50px;
+        /* Botão Flutuante de Contato */
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 12px;
             text-decoration: none;
             font-weight: 600;
             transition: 0.3s;
+            display: inline-block;
         }
 
-        .social-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary); }
+        .cta-button:hover {
+            box-shadow: 0 0 30px var(--primary);
+            transform: scale(1.05);
+        }
 
-        /* Responsividade */
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* Foto de Perfil Customizada */
+        .profile-pic {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 2px solid var(--accent);
+            padding: 5px;
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-animate">
-        <div class="blob"></div>
-    </div>
+    <canvas id="canvas-bg"></canvas>
 
-    <div class="container">
-        <nav>
-            <div class="logo">DEV.PORTFOLIO</div>
-            <div class="socials">
-                <a href="#" style="color: white; margin-left: 20px;"><i class="fab fa-github"></i></a>
-            </div>
-        </nav>
-
-        <section class="hero">
-            <div class="profile-wrapper">
-                <!-- Substitua pelo link da sua foto real -->
-                <img src="https://dicebear.com" alt="Foto de Perfil" class="profile-img">
-            </div>
-            <h1>Olá, eu sou um <span class="gradient-text">Criador Digital.</span></h1>
-            <p>Desenvolvedor de jogos e especialista em experiências interativas. Transformando ideias em códigos elegantes e funcionais.</p>
-            <a href="mailto:seuemail@gmail.com" class="social-btn">
-                <i class="fas fa-paper-plane"></i> Vamos Conversar?
-            </a>
-        </section>
-
-        <h2 class="section-title">Projetos em Destaque</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <i class="fas fa-gamepad"></i>
-                <h3>Candy Crush Clone</h3>
-                <p>Desenvolvido no GameMaker com lógica de troca de peças, sistema de combos e animações fluidas.</p>
-            </div>
-            <div class="project-card">
-                <i class="fas fa-code"></i>
-                <h3>Web Engine</h3>
-                <p>Sistema otimizado para rodar aplicações leves diretamente no navegador com alta performance.</p>
-            </div>
-            <div class="project-card">
-                <i class="fas fa-mobile-alt"></i>
-                <h3>UX Interativa</h3>
-                <p>Design focado no usuário para interfaces móveis e desktop modernas.</p>
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">LUAN.DEV</div>
+            <div class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#projetos">Projetos</a>
+                <a href="mailto:seuemail@exemplo.com">Contato</a>
             </div>
         </div>
+    </nav>
 
-        <footer>
-            <p>&copy; 2024 - Criado com Paixão</p>
-        </footer>
-    </div>
+    <main class="container">
+        <section class="hero" id="inicio">
+            <div class="badge">DISPONÍVEL PARA NOVOS PROJETOS</div>
+            <img src="https://dicebear.com" class="profile-pic" alt="Avatar">
+            <h1>Criando o futuro através do <br> <span style="font-style: italic;">design & código.</span></h1>
+            <p>Especialista em GameMaker, interfaces modernas e desenvolvimento front-end focado em performance.</p>
+            <a href="#projetos" class="cta-button">Ver Meus Projetos</a>
+        </section>
+
+        <section id="projetos">
+            <div class="section-title">
+                <h2>Projetos Selecionados</h2>
+            </div>
+            
+            <div class="project-grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Candy Crush Remaster</h3>
+                    <p>Um clone completo com engine de partículas, troca de doces e sistema de níveis inteligentes.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>High-Performance Web</h3>
+                    <p>Websites que carregam em menos de 1 segundo utilizando técnicas avançadas de cache e renderização.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>UI Experience</h3>
+                    <p>Prototipação de interfaces focadas em usabilidade e design minimalista contemporâneo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Luan Developer. Todos os direitos reservados.</p>
+    </footer>
 
     <script>
-        // Mudar a cor da "bolha" de fundo dinamicamente
-        const blob = document.querySelector('.blob');
-        const colors = ['#4facfe', '#00f2fe', '#833ab4', '#fd1d1d'];
-        let i = 0;
+        // Efeito de Fundo: Estrelas em movimento
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
 
-        setInterval(() => {
-            blob.style.background = colors[i];
-            i = (i + 1) % colors.length;
-        }, 5000);
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for(let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: (Math.random() - 0.5) * 0.5
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        // Redimensionar canvas ao mudar tamanho da tela
+        window.addEventListener('resize', () => {
+            particles = [];
+            init();
+        });
     </script>
 </body>
 </html>
