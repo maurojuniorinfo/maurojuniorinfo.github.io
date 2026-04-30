@@ -3,147 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio Profissional</title>
+    <title>Portfolio Premium | Designer & Developer</title>
     <link rel="stylesheet" href="https://cloudflare.com">
+    <link href="https://googleapis.com" rel="stylesheet">
+    
     <style>
         :root {
-            --primary: #6366f1; /* Roxo moderno */
-            --bg: #0f172a;      /* Azul escuro profundo */
-            --card: #1e293b;    /* Cinza azulado */
-            --text: #f8fafc;
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
         body {
             background-color: var(--bg);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            color: white;
             overflow-x: hidden;
-            transition: background 10s ease; /* Transição de cor lenta no fundo */
+            line-height: 1.6;
         }
 
-        /* Container Principal */
-        .portfolio-card {
-            max-width: 900px;
-            width: 100%;
-            background: var(--card);
-            border-radius: 24px;
+        /* Fundo Animado */
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050505 100%);
+            transition: filter 5s ease;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: var(--secondary);
+            filter: blur(150px);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(100%, 50%); }
+        }
+
+        /* Layout */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        nav {
+            padding: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            width: 180px; height: 180px;
+            margin: 0 auto 30px;
+        }
+
+        .profile-img {
+            width: 100%; height: 100%;
+            border-radius: 40px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            transform: rotate(-5deg);
+            transition: 0.5s;
+        }
+
+        .profile-wrapper:hover .profile-img { transform: rotate(0deg) scale(1.05); }
+
+        h1 { font-size: 4rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -2px; }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p { font-size: 1.2rem; color: #888; max-width: 600px; margin: 0 auto 40px; }
+
+        /* Grid de Projetos */
+        .section-title { font-size: 2rem; margin-bottom: 40px; text-align: center; }
+        
+        .projects-grid {
             display: grid;
-            grid-template-columns: 1fr 1.5fr;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 100px;
+        }
+
+        .project-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 24px;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.1);
         }
 
-        /* Lado Esquerdo - Perfil */
-        .sidebar {
-            background: rgba(255,255,255,0.03);
-            padding: 40px;
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .project-card i { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+        .project-card h3 { margin-bottom: 10px; }
+        .project-card p { color: #888; font-size: 0.9rem; }
+
+        /* Rodapé / Contato */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
             text-align: center;
-            border-right: 1px solid rgba(255,255,255,0.05);
         }
 
-        .photo-container {
-            width: 160px;
-            height: 160px;
-            margin: 0 auto 20px;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 3px solid var(--primary);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
-        }
-
-        .photo-container img { width: 100%; height: 100%; object-fit: cover; }
-
-        .name { font-size: 1.8rem; font-weight: 700; margin-bottom: 5px; }
-        .tag { color: var(--primary); font-weight: 500; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
-
-        /* Lado Direito - Conteúdo */
-        .main-content { padding: 40px; }
-
-        .about h3 { font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .about p { line-height: 1.6; color: #94a3b8; margin-bottom: 30px; }
-
-        .skills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
-        .skill-tag {
-            background: rgba(99, 102, 241, 0.1);
-            color: var(--primary);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .links { display: flex; gap: 15px; }
-        .btn {
-            flex: 1;
-            padding: 12px;
-            text-align: center;
-            border-radius: 12px;
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: white;
+            color: black;
+            border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            transition: all 0.3s;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: 0.3s;
         }
 
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-primary:hover { background: #4f46e5; transform: translateY(-2px); }
-        
-        .btn-outline { border: 1px solid rgba(255,255,255,0.1); color: white; }
-        .btn-outline:hover { background: rgba(255,255,255,0.05); }
+        .social-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary); }
 
-        /* Responsivo */
+        /* Responsividade */
         @media (max-width: 768px) {
-            .portfolio-card { grid-template-columns: 1fr; }
-            .sidebar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            h1 { font-size: 2.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="portfolio-card">
-        <div class="sidebar">
-            <div class="photo-container">
-                <!-- Coloque o link da sua foto aqui ou use "perfil.jpg" -->
-                <img src="https://dicebear.com" alt="Minha Foto">
+    <div class="bg-animate">
+        <div class="blob"></div>
+    </div>
+
+    <div class="container">
+        <nav>
+            <div class="logo">DEV.PORTFOLIO</div>
+            <div class="socials">
+                <a href="#" style="color: white; margin-left: 20px;"><i class="fab fa-github"></i></a>
             </div>
-            <h1 class="name">Seu Nome</h1>
-            <p class="tag">Fullstack Developer</p>
+        </nav>
+
+        <section class="hero">
+            <div class="profile-wrapper">
+                <!-- Substitua pelo link da sua foto real -->
+                <img src="https://dicebear.com" alt="Foto de Perfil" class="profile-img">
+            </div>
+            <h1>Olá, eu sou um <span class="gradient-text">Criador Digital.</span></h1>
+            <p>Desenvolvedor de jogos e especialista em experiências interativas. Transformando ideias em códigos elegantes e funcionais.</p>
+            <a href="mailto:seuemail@gmail.com" class="social-btn">
+                <i class="fas fa-paper-plane"></i> Vamos Conversar?
+            </a>
+        </section>
+
+        <h2 class="section-title">Projetos em Destaque</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <i class="fas fa-gamepad"></i>
+                <h3>Candy Crush Clone</h3>
+                <p>Desenvolvido no GameMaker com lógica de troca de peças, sistema de combos e animações fluidas.</p>
+            </div>
+            <div class="project-card">
+                <i class="fas fa-code"></i>
+                <h3>Web Engine</h3>
+                <p>Sistema otimizado para rodar aplicações leves diretamente no navegador com alta performance.</p>
+            </div>
+            <div class="project-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>UX Interativa</h3>
+                <p>Design focado no usuário para interfaces móveis e desktop modernas.</p>
+            </div>
         </div>
 
-        <div class="main-content">
-            <div class="about">
-                <h3><i class="fas fa-user-circle"></i> Sobre Mim</h3>
-                <p>Apaixonado por tecnologia e desenvolvimento de sistemas. Atualmente focado em criar experiências incríveis no GameMaker e construir aplicações web modernas que resolvem problemas reais.</p>
-            </div>
-
-            <div class="skills">
-                <span class="skill-tag">GML / GameMaker</span>
-                <span class="skill-tag">HTML5 & CSS3</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">UI/UX Design</span>
-            </div>
-
-            <div class="links">
-                <a href="#" class="btn btn-primary"><i class="fab fa-github"></i> GitHub</a>
-                <a href="#" class="btn btn-outline"><i class="fas fa-envelope"></i> Contato</a>
-            </div>
-        </div>
+        <footer>
+            <p>&copy; 2024 - Criado com Paixão</p>
+        </footer>
     </div>
 
     <script>
-        // Sistema que muda a cor do fundo sutilmente para dar vida ao site
-        const colors = ["#0f172a", "#1e1b4b", "#164e63", "#312e81"];
+        // Mudar a cor da "bolha" de fundo dinamicamente
+        const blob = document.querySelector('.blob');
+        const colors = ['#4facfe', '#00f2fe', '#833ab4', '#fd1d1d'];
         let i = 0;
+
         setInterval(() => {
-            document.body.style.backgroundColor = colors[i];
+            blob.style.background = colors[i];
             i = (i + 1) % colors.length;
-        }, 8000);
+        }, 5000);
     </script>
 </body>
 </html>
